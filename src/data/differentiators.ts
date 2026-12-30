@@ -57,7 +57,7 @@ export const differentiators: Differentiator[] = [
     description: 'A short logo opener for films and screens. Feature one team or sport, or represent every sport with a balanced selection of photos and footage.',
     offer: 'program-stinger',
     artwork: stingerExample.artwork,
-    proof: { kind: 'film', example: stingerExample, label: 'Watch the Mansfield Program Stinger' },
+    proof: { kind: 'link', href: '/films/#program-stinger', label: 'Explore Program Stinger' },
   },
   {
     name: 'Season Poster',

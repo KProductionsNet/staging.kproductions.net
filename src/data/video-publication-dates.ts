@@ -2,7 +2,8 @@
 // A replacement upload needs its own verified timestamp before emitting VideoObject.
 export const videoPublicationDates: Readonly<Partial<Record<string, string>>> = {
   c1LJZbMLc2o: '2025-11-25T16:30:36-08:00',
-  u_dLzxP_3EI: '2026-11-22T11:28:42-08:00',
+  // Publication date supplied in the December 29 placement brief.
+  hf3TlXJyOUI: '2026-12-29',
   OVKTOO2fTSQ: '2026-11-17T17:30:07-08:00',
   dBtkULflfVo: '2026-12-15T13:48:20-08:00',
   ZH15J1YO1u4: '2025-11-04T19:09:10-08:00',

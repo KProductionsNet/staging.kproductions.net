@@ -9,7 +9,7 @@ import ProgramBridge from '../../components/ProgramBridge.astro';
 import StudioOverview from '../../components/StudioOverview.astro';
 import ProgramInquiry from '../../components/ProgramInquiry.astro';
 import InquiryLink from '../../components/InquiryLink.astro';
-import { featuredFilm, products } from '../../data/films';
+import { featuredFilm } from '../../data/films';
 import { differentiatorLines } from '../../data/differentiators';
 
 export async function getStaticPaths() {
@@ -21,7 +21,6 @@ const { Content } = await render(entry);
 const { title, date, location, summary, draft, chapters } = entry.data;
 const { presence, poster } = differentiatorLines;
 const isMansfield = entry.id === 'mansfield-2026';
-const stingerExample = products['program-stinger'].examples[0];
 const dateLabel = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' })
   .format(new Date(date + 'T00:00:00Z'));
 ---
@@ -94,7 +93,7 @@ const dateLabel = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone
           <figcaption><cite>{featuredFilm.title}</cite> · {featuredFilm.year} Season Story production still</figcaption>
         </figure>
         <FilmLink {...featuredFilm} productName="Season Story" class="text-link">Watch {featuredFilm.title} <span aria-hidden="true">↗</span></FilmLink>
-        {isMansfield && <FilmLink {...stingerExample} productName="Program Stinger" class="text-link">Watch the Mansfield Program Stinger <span aria-hidden="true">↗</span></FilmLink>}
+        {isMansfield && <a href="/films/#program-stinger" class="text-link">Explore Program Stinger <span aria-hidden="true">↗</span></a>}
         <InquiryLink class="button button-primary" />
       </div>
     </div>

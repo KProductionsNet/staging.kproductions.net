@@ -2,6 +2,9 @@ export interface FilmExample {
   id: string;
   title: string;
   videoId: string;
+  watchLabel?: string;
+  caption?: string;
+  captionContext?: string;
   year?: number;
   start?: number;
   playback?: 'embed' | 'youtube';
@@ -38,11 +41,15 @@ export const products: Record<string, FilmProduct> = {
     description: 'Your athletes fill your logo in a short opener for films, screenings, facility displays, and social posts. Commission one for a team or sport, or create a shared opener for your whole program.',
     examples: [
       {
-        id: 'mansfield-logo-opening',
-        title: 'Mansfield Program Stinger',
-        videoId: 'u_dLzxP_3EI',
+        id: 'k-productions-stinger',
+        title: 'K Productions Stinger',
+        watchLabel: 'Watch the K Productions Stinger',
+        caption: 'Our logo. Our athletes. Yours is next.',
+        captionContext: '',
+        videoId: 'hf3TlXJyOUI',
         year: 2026,
-        artwork: { src: '/media/program-stinger.webp', alt: 'A cinematic MHS logo filled with scenes from the team’s season.', width: 1200, height: 675 },
+        artwork: { src: '/media/k-productions-stinger.webp', alt: 'K Productions Program Stinger — your logo, your athletes', width: 1200, height: 675 },
+        credits: { production: 'Produced & Edited by Keith Fredericks', music: 'Original K Productions music' },
       },
     ],
   },

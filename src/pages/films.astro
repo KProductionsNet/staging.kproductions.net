@@ -43,6 +43,7 @@ import { differentiatorLines } from '../data/differentiators';
       ) : group.productIds.map((id) => {
         const product = products[id];
         const [lead, ...additional] = product.examples;
+        const captionContext = lead.captionContext ?? 'Mansfield Girls Soccer';
         const line = id === 'season-story' || id === 'program-stinger' ? differentiatorLines[id] : undefined;
         return (
           <article class="shell catalog-product" id={id} aria-labelledby={`${id}-title`}>
@@ -71,7 +72,7 @@ import { differentiatorLines } from '../data/differentiators';
             </div>
             <div class="product-example">
               <FilmPreview example={lead} productName={product.name} />
-              <div class="film-caption"><strong>{lead.title}</strong><span>{lead.year} · Mansfield Girls Soccer</span></div>
+              <div class="film-caption"><strong>{lead.caption ?? lead.title}</strong><span>{lead.year}{captionContext && ` · ${captionContext}`}</span></div>
               {lead.credits && <p class="example-credits">{[lead.credits.production, lead.credits.music].filter(Boolean).join(' · ')}</p>}
             </div>
           </article>

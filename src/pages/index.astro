@@ -3,6 +3,7 @@ import { getEntry } from 'astro:content';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import DifferentiatorCarousel from '../components/DifferentiatorCarousel.astro';
 import FilmPreview from '../components/FilmPreview.astro';
+import FilmLink from '../components/FilmLink.astro';
 import SpotlightFormats from '../components/SpotlightFormats.astro';
 import Poster from '../components/Poster.astro';
 import TestimonialStrip from '../components/TestimonialStrip.astro';
@@ -13,6 +14,7 @@ import InquiryLink from '../components/InquiryLink.astro';
 import { products, homepageProductIds } from '../data/films';
 
 const premiere = await getEntry('premieres', 'mansfield-2026');
+const stingerExample = products['program-stinger'].examples[0];
 const seniorTribute = products['senior-tribute'];
 const seniorTributeExample = seniorTribute.examples[0];
 const date = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
@@ -31,6 +33,7 @@ const date = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UT
         <p class="eyebrow"><span class="dot"></span> A film studio for teams, clubs, and college programs</p>
         <h1 id="hero-title">We know they’re heroes, so let’s make their <em>movie.</em></h1>
         <p class="hero-deck">Cinematic season films, custom movie posters, and a premiere night for the people who lived it.</p>
+        <FilmLink {...stingerExample} productName="Program Stinger" class="text-link hero-stinger-link"><span aria-hidden="true">▶</span> Watch our stinger — 40 seconds</FilmLink>
         <div class="actions">
           <a class="button button-primary" href="/films/"><span class="play" aria-hidden="true"></span>Watch the Films</a>
           <InquiryLink class="button button-outline" />
