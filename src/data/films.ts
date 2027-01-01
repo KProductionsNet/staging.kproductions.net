@@ -21,6 +21,22 @@ export interface FilmProduct {
   showAdditionalExamples?: boolean;
 }
 
+export const productTrailer: FilmExample = {
+  id: 'k-productions-product-trailer',
+  title: 'The Product Trailer',
+  videoId: 'k35OIFH8PmI',
+  watchLabel: 'Watch the product trailer',
+  caption: 'The Product Trailer — everything we make, in sixty seconds.',
+  year: 2027,
+  artwork: {
+    src: '/media/k-productions-product-trailer.webp',
+    alt: 'K Productions Product Trailer — sixty seconds, everything we make',
+    width: 1200,
+    height: 675,
+  },
+  credits: { production: 'Produced & Edited by Keith Fredericks', music: 'Original K Productions music' },
+};
+
 export const products: Record<string, FilmProduct> = {
   'season-story': {
     name: 'Season Story',

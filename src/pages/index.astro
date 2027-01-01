@@ -11,7 +11,7 @@ import HomePrograms from '../components/HomePrograms.astro';
 import StudioOverview from '../components/StudioOverview.astro';
 import ProgramInquiry from '../components/ProgramInquiry.astro';
 import InquiryLink from '../components/InquiryLink.astro';
-import { products, homepageProductIds } from '../data/films';
+import { products, homepageProductIds, productTrailer } from '../data/films';
 
 const premiere = await getEntry('premieres', 'mansfield-2026');
 const stingerExample = products['program-stinger'].examples[0];
@@ -33,7 +33,10 @@ const date = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UT
         <p class="eyebrow"><span class="dot"></span> A film studio for teams, clubs, and college programs</p>
         <h1 id="hero-title">We know they’re heroes, so let’s make their <em>movie.</em></h1>
         <p class="hero-deck">Cinematic season films, custom movie posters, and a premiere night for the people who lived it.</p>
-        <FilmLink {...stingerExample} productName="Program Stinger" class="text-link hero-stinger-link"><span aria-hidden="true">▶</span> Watch our stinger — 40 seconds</FilmLink>
+        <div class="hero-watch-links">
+          <FilmLink {...productTrailer} productName="Product Trailer" class="text-link hero-stinger-link"><span aria-hidden="true">▶</span> Watch the product trailer — 1 minute</FilmLink>
+          <FilmLink {...stingerExample} productName="Program Stinger" class="text-link hero-stinger-link"><span aria-hidden="true">▶</span> Watch our stinger — 40 seconds</FilmLink>
+        </div>
         <div class="actions">
           <a class="button button-primary" href="/films/"><span class="play" aria-hidden="true"></span>Watch the Films</a>
           <InquiryLink class="button button-outline" />

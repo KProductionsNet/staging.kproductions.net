@@ -9,7 +9,7 @@ import InquiryLink from './InquiryLink.astro';
 import ProgramPricing from './ProgramPricing.astro';
 import StudioOverview from './StudioOverview.astro';
 import { programCopy, type ProgramAudience } from '../data/programs';
-import { products } from '../data/films';
+import { products, productTrailer } from '../data/films';
 import { differentiatorLines } from '../data/differentiators';
 import { collegeRooms, deliveryRows } from '../data/college-details';
 import { getOffer } from '../data/offers';
@@ -111,6 +111,15 @@ const proof = {
     <section class:list={['shell section', { 'program-short-section': isCollege }]} id="proof" aria-labelledby="proof-title">
       <header class="program-section-head"><p class="eyebrow">Selected work</p><h2 id="proof-title" set:html={copy.proofTitle} /><p>{copy.proofIntro}</p></header>
       <div class:list={['program-proof-grid', { 'program-proof-grid-four': isCollege }]}>
+        {isCollege && (
+          <article class="film">
+            <FilmPreview example={productTrailer} productName="Product Trailer" />
+            <p class="eyebrow">Product Trailer</p>
+            <h3>{productTrailer.caption}</h3>
+            <p class="program-provenance">{productTrailer.year}</p>
+            <p class="example-credits">{[productTrailer.credits?.production, productTrailer.credits?.music].filter(Boolean).join(' · ')}</p>
+          </article>
+        )}
         {copy.proofKeys.map(key => {
           const { product, example } = proof[key];
           return <article class="film"><FilmPreview example={example} productName={product.name} /><p class="eyebrow">{product.name}</p><h3>{example.title}{example.role && ` — ${example.role}`}</h3>{key === 'scoreboard' && <p>the pregame hype film for your scoreboard.</p>}{example.year && <p class="program-provenance">{example.year}</p>}</article>;

@@ -146,6 +146,7 @@ button.text-link { border: 0; background: transparent; padding: 0; cursor: point
   line-height: .94;
   text-wrap: initial;
 }
+.hero-watch-links { display: flex; flex-wrap: wrap; column-gap: 20px; }
 .hero-stinger-link { margin-top: 12px; font-size: .88rem; }
 .hero-deck { max-width: 420px; margin-top: 23px; color: var(--paper); font-size: clamp(1.03rem, 1.7vw, 1.21rem); }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 27px; }
